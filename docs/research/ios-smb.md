@@ -1,8 +1,8 @@
 # Reopening an SMB favorite on iOS
 
-For [the first experiment][map], try the Files picker first. The decisive test is whether a saved folder opens and yields a readable child after a disconnect. If Files requires a manual reconnect, measure that extra step. Try a direct SMB client if automatic recovery or early results matter enough to justify managing connections. Defer File Provider until other apps need to browse the share.
+For [the first PureExplorer experiment on a large SMB share][map], try the Files picker first. The decisive test is whether a saved folder opens and yields a readable child after a disconnect. If Files requires a manual reconnect, measure that extra step. Try a direct SMB client if automatic recovery or early results matter enough to justify managing connections. Defer File Provider until other apps need to browse the share.
 
-This answers [issue #4][question] from documentation and source inspection. No device or share was tested.
+[Which iOS routes can reopen an SMB folder after a disconnect?][question] was investigated through documentation and source inspection. No device or share was tested.
 
 ## What each route can recover
 
