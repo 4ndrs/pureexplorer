@@ -1,0 +1,34 @@
+name: Project checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check relative Markdown links
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          files = subprocess.check_output(["git", "ls-files", "-z", "*.md"]).decode().split("\0")
+          missing = []
+          for name in filter(None, files):
+              doc = Path(name)
+              for target in re.findall(r"\]\(([^\s)]+)\)", doc.read_text()):
+                  url = urlsplit(target)
+                  if not url.scheme and not url.netloc and url.path:
+                      if not (doc.parent / unquote(url.path)).exists():
+                          missing.append(f"{doc} links to missing {target}")
+          if missing:
+              raise SystemExit("\n".join(missing))
+          PY
